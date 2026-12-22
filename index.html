@@ -175,10 +175,10 @@ footer{margin-top:28px;font-size:10.5px;letter-spacing:.2em;color:var(--muted);t
 <script>
 (function(){
   document.querySelectorAll('.copy').forEach(function(b){
+    var c=b.querySelector('.cp'),label=c.textContent,timer;
     b.addEventListener('click',function(){
-      var c=b.querySelector('.cp'),old=c.textContent;
       try{navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function(){
-        c.textContent='copied';setTimeout(function(){c.textContent=old},1600);
+        c.textContent='copied';clearTimeout(timer);timer=setTimeout(function(){c.textContent=label},1600);
       },function(){})}catch(e){}
     });
   });
