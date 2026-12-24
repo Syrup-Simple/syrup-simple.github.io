@@ -86,17 +86,17 @@ h1{font:italic 500 clamp(52px,14vw,68px)/1 var(--serif);letter-spacing:.01em}
 @keyframes fadein{from{opacity:0}}
 .find{margin-top:32px;padding-top:18px;border-top:1px solid var(--line)}
 .label{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-.link{display:flex;align-items:center;gap:12px;padding:7px 0;color:var(--fg);text-decoration:none;
-  font-size:15px;font-weight:400;transition:color .3s,transform .3s}
-.link small{color:var(--muted);font-size:13px;font-weight:300}
-.link .dot{width:6px;height:6px;border-radius:50%;background:var(--blood);box-shadow:0 0 10px var(--blood2);animation:beat 2.8s ease-in-out infinite}
-@keyframes beat{0%,60%,100%{transform:scale(1)}10%{transform:scale(1.7)}22%{transform:scale(1.05)}34%{transform:scale(1.45)}}
-.link .arrow{margin-left:auto;color:var(--muted);transition:transform .3s,color .3s}
-.link:hover{color:var(--blood2);transform:translateX(3px)}
-/* heartbeat dots pulse top to bottom: add one line per extra link */
-.find>.link:nth-child(3) .dot{animation-delay:.5s}
-.find>.link:nth-child(4) .dot{animation-delay:1s}
-.link:hover .arrow{color:var(--blood2);transform:translate(2px,-2px)}
+/* site names flow and wrap: to add one, copy a <li> line and raise its --i by 1 */
+.names{list-style:none;padding:0;display:flex;flex-wrap:wrap;column-gap:26px;font:italic 500 23px/1 var(--serif)}
+.names a{display:block;padding:9px 0;color:var(--blood2);text-decoration:none;
+  animation:pulse 4s ease-in-out infinite;animation-delay:calc(var(--i)*.5s)}
+.names a:hover,.names a:focus-visible{animation:none;color:var(--fg)}
+/* soft heartbeat, color only: two gentle brightenings, then rest */
+@keyframes pulse{
+  0%,60%,100%{color:var(--blood2);text-shadow:0 0 16px rgba(255,50,66,0)}
+  14%{color:#f4505d;text-shadow:0 0 16px rgba(255,50,66,.4)}
+  26%{color:#e63a48;text-shadow:0 0 16px rgba(255,50,66,.12)}
+  38%{color:#ee4653;text-shadow:0 0 16px rgba(255,50,66,.26)}}
 /* tap-to-copy boxes */
 .handles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .copy{padding:11px 14px 12px;background:none;border:1px solid var(--line);border-radius:12px;
@@ -118,9 +118,9 @@ footer{margin-top:28px;font-size:10.5px;letter-spacing:.2em;color:var(--muted);t
   100%{opacity:0;left:93%;top:165px;transform:rotate(26deg) scale(.85)}}
 .wing{transform-box:view-box;transform-origin:50px 40px;animation:flap .42s ease-in-out infinite alternate}
 @keyframes flap{from{transform:scaleX(1)}to{transform:scaleX(.22)}}
-@media (max-width:480px){.card{padding:40px 30px 28px}footer{letter-spacing:.12em}}
+@media (max-width:480px){body{padding-bottom:24px}.card{padding:36px 30px 26px}footer{letter-spacing:.12em}}
 @media (prefers-reduced-motion:reduce){
-  .card,.mist,.petal,.fly,.wing,.dot,.whisper{animation:none}
+  .card,.mist,.petal,.fly,.wing,.whisper,.names a{animation:none}
   .fly{opacity:.9}
   .petal{display:none}
 }
@@ -137,11 +137,16 @@ footer{margin-top:28px;font-size:10.5px;letter-spacing:.2em;color:var(--muted);t
   <p class="whisper" lang="zh">原谅</p>
   <section class="find">
     <div class="label">Come find me</div>
-    <a class="link" href="https://steamcommunity.com/id/Syrup_Simple/" target="_blank" rel="noopener">
-      <span class="dot"></span><span>Steam</span><small>Syrup_Simple</small><span class="arrow">↗</span>
-    </a>
-    <a class="link" href="https://github.com/Syrup-Simple" target="_blank" rel="noopener"><span class="dot"></span><span>GitHub</span><small>Syrup-Simple</small><span class="arrow">↗</span></a>
-    <a class="link" href="https://www.twitch.tv/syru4" target="_blank" rel="noopener"><span class="dot"></span><span>Twitch</span><small>syru4</small><span class="arrow">↗</span></a>
+    <ul class="names">
+      <li><a style="--i:0" href="https://www.twitch.tv/syru4" target="_blank" rel="noopener">Twitch</a></li>
+      <li><a style="--i:1" href="https://www.instagram.com/maplesyru4" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a style="--i:2" href="https://www.tumblr.com/syru4" target="_blank" rel="noopener">Tumblr</a></li>
+      <li><a style="--i:3" href="https://www.reddit.com/u/Syrup_hehe" target="_blank" rel="noopener">Reddit</a></li>
+      <li><a style="--i:4" href="https://steamcommunity.com/id/Syrup_Simple/" target="_blank" rel="noopener">Steam</a></li>
+      <li><a style="--i:5" href="https://github.com/Syrup-Simple" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a style="--i:6" href="https://patreon.com/Syru4" target="_blank" rel="noopener">Patreon</a></li>
+      <li><a style="--i:7" href="https://throne.com/syru4" target="_blank" rel="noopener">Wishlist</a></li>
+    </ul>
     <div class="handles">
       <button class="copy" type="button" data-copy="syru4"><span class="t"><span>Discord</span><span class="cp">copy</span></span><span class="v">syru4</span></button>
       <button class="copy" type="button" data-copy="Syrup#VOLT"><span class="t"><span>Valorant</span><span class="cp">copy</span></span><span class="v">Syrup#VOLT</span></button>
