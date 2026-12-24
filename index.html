@@ -78,39 +78,47 @@ body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;
 .art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,6,8,.6),transparent 55%)}
 @media (min-width:900px){body{place-items:center start;padding-left:9vw}}
 @media (max-width:700px){body{place-items:end center}.art{background-size:auto 56%;background-position:68% 0}.art::after{background:linear-gradient(180deg,transparent 30%,#050608 58%)}}
-.card::before{content:"";position:absolute;top:0;left:0;right:0;aspect-ratio:16/9;z-index:-1;border-radius:21px 21px 0 0;background:url(assets/card.jpg) center/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 52%,transparent 100%);mask-image:linear-gradient(180deg,#000 52%,transparent 100%);opacity:.95}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;aspect-ratio:16/9;z-index:-1;border-radius:21px 21px 0 0;background:url(assets/card.jpg) center/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 44%,transparent 84%);mask-image:linear-gradient(180deg,#000 44%,transparent 84%);opacity:.95}
 h1{font:italic 500 clamp(52px,14vw,68px)/1 var(--serif);letter-spacing:.01em}
 .rule{width:38px;height:1px;margin:18px 0 22px;background:linear-gradient(90deg,var(--blood2),transparent)}
-.bio{font-size:15.5px;color:#cdd5df;max-width:40ch}
+.bio{font-size:15.5px;color:#cdd5df;max-width:40ch;text-shadow:0 1px 10px rgba(5,6,8,.9)}
 .whisper{margin-top:16px;font:400 24px "Noto Serif SC","Songti SC","STSong","Noto Serif CJK SC",serif;letter-spacing:.3em;color:var(--muted);animation:fadein 3.5s ease 2.5s both}
 @keyframes fadein{from{opacity:0}}
 .find{margin-top:32px;padding-top:18px;border-top:1px solid var(--line)}
 .label{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-.link{display:flex;align-items:center;gap:12px;padding:10px 0;color:var(--fg);text-decoration:none;
+.link{display:flex;align-items:center;gap:12px;padding:7px 0;color:var(--fg);text-decoration:none;
   font-size:15px;font-weight:400;transition:color .3s,transform .3s}
 .link small{color:var(--muted);font-size:13px;font-weight:300}
 .link .dot{width:6px;height:6px;border-radius:50%;background:var(--blood);box-shadow:0 0 10px var(--blood2);animation:beat 2.8s ease-in-out infinite}
 @keyframes beat{0%,60%,100%{transform:scale(1)}10%{transform:scale(1.7)}22%{transform:scale(1.05)}34%{transform:scale(1.45)}}
 .link .arrow{margin-left:auto;color:var(--muted);transition:transform .3s,color .3s}
 .link:hover{color:var(--blood2);transform:translateX(3px)}
-.copy{background:none;border:0;width:100%;font:inherit;font-size:15px;font-weight:400;text-align:left;cursor:pointer}
-.find>.link:nth-child(3) .dot{animation-delay:.5s}.find>.link:nth-child(4) .dot{animation-delay:1s}.find>.link:nth-child(5) .dot{animation-delay:1.5s}.find>.link:nth-child(6) .dot{animation-delay:2s}
-.copy:hover .arrow{transform:none}
-.cp{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase}
+/* heartbeat dots pulse top to bottom: add one line per extra link */
+.find>.link:nth-child(3) .dot{animation-delay:.5s}
+.find>.link:nth-child(4) .dot{animation-delay:1s}
 .link:hover .arrow{color:var(--blood2);transform:translate(2px,-2px)}
+/* tap-to-copy boxes */
+.handles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.copy{padding:11px 14px 12px;background:none;border:1px solid var(--line);border-radius:12px;
+  font:inherit;font-weight:400;color:var(--fg);text-align:left;cursor:pointer;transition:border-color .3s}
+.copy:hover{border-color:var(--blood2)}
+.copy .t{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;line-height:1.5}
+.copy .v{display:block;font-size:15px;line-height:1.5}
+.cp{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase}
 footer{margin-top:28px;font-size:10.5px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
-.fly{position:absolute;left:84%;top:40%;z-index:4;width:56px;height:46px;margin:-23px 0 0 -28px;pointer-events:none;opacity:0;animation:appear 15s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(190,20,35,.55))}
+.fly{position:absolute;left:84%;top:272px;z-index:4;width:56px;height:46px;margin:-23px 0 0 -28px;pointer-events:none;opacity:0;animation:appear 15s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(190,20,35,.55))}
 .fly svg{width:100%;height:100%}
 @keyframes appear{
-  0%{opacity:0;left:60%;top:60%;transform:rotate(-24deg) scale(.55)}
+  0%{opacity:0;left:60%;top:400px;transform:rotate(-24deg) scale(.55)}
   7%{opacity:1}
-  26%{left:76%;top:50%;transform:rotate(14deg) scale(1)}
-  46%{left:84%;top:40%;transform:rotate(-8deg) scale(1)}
-  64%{opacity:1;left:88%;top:34%;transform:rotate(10deg) scale(1)}
-  80%{opacity:0;left:93%;top:24%;transform:rotate(26deg) scale(.85)}
-  100%{opacity:0;left:93%;top:24%;transform:rotate(26deg) scale(.85)}}
+  26%{left:76%;top:335px;transform:rotate(14deg) scale(1)}
+  46%{left:84%;top:272px;transform:rotate(-8deg) scale(1)}
+  64%{opacity:1;left:88%;top:232px;transform:rotate(10deg) scale(1)}
+  80%{opacity:0;left:93%;top:165px;transform:rotate(26deg) scale(.85)}
+  100%{opacity:0;left:93%;top:165px;transform:rotate(26deg) scale(.85)}}
 .wing{transform-box:view-box;transform-origin:50px 40px;animation:flap .42s ease-in-out infinite alternate}
 @keyframes flap{from{transform:scaleX(1)}to{transform:scaleX(.22)}}
+@media (max-width:480px){.card{padding:40px 30px 28px}footer{letter-spacing:.12em}}
 @media (prefers-reduced-motion:reduce){
   .card,.mist,.petal,.fly,.wing,.dot,.whisper{animation:none}
   .fly{opacity:.9}
@@ -134,8 +142,10 @@ footer{margin-top:28px;font-size:10.5px;letter-spacing:.2em;color:var(--muted);t
     </a>
     <a class="link" href="https://github.com/Syrup-Simple" target="_blank" rel="noopener"><span class="dot"></span><span>GitHub</span><small>Syrup-Simple</small><span class="arrow">↗</span></a>
     <a class="link" href="https://www.twitch.tv/syru4" target="_blank" rel="noopener"><span class="dot"></span><span>Twitch</span><small>syru4</small><span class="arrow">↗</span></a>
-    <button class="link copy" type="button" data-copy="Syrup#VOLT"><span class="dot"></span><span>Valorant</span><small>Syrup#VOLT</small><span class="arrow cp">copy</span></button>
-    <button class="link copy" type="button" data-copy="syru4"><span class="dot"></span><span>Discord</span><small>syru4</small><span class="arrow cp">copy</span></button>
+    <div class="handles">
+      <button class="copy" type="button" data-copy="syru4"><span class="t"><span>Discord</span><span class="cp">copy</span></span><span class="v">syru4</span></button>
+      <button class="copy" type="button" data-copy="Syrup#VOLT"><span class="t"><span>Valorant</span><span class="cp">copy</span></span><span class="v">Syrup#VOLT</span></button>
+    </div>
   </section>
   <footer>© 2026 Syrup! · all lovely things wither</footer>
 <div class="fly" aria-hidden="true">
